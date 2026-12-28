@@ -1,0 +1,27 @@
+/* カード1枚の見た目。寸法は枠の原寸 832×1568 に対する割合。書体は3つともSIL OFL 1.1（fonts/LICENSE-*.txt） */
+@font-face{font-family:'Kaisei Tokumin';font-weight:800;font-display:swap;src:url(fonts/kaisei-tokumin-japanese-800-normal.woff2) format('woff2');unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF}
+@font-face{font-family:'Kaisei Tokumin';font-weight:800;font-display:swap;src:url(fonts/kaisei-tokumin-latin-800-normal.woff2) format('woff2');unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:'Saira Condensed';font-weight:800;font-display:swap;src:url(fonts/saira-condensed-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Zen Kaku Gothic New';font-weight:500;font-display:swap;src:url(fonts/zen-kaku-gothic-new-japanese-500-normal.woff2) format('woff2');unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF}
+@font-face{font-family:'Zen Kaku Gothic New';font-weight:500;font-display:swap;src:url(fonts/zen-kaku-gothic-new-latin-500-normal.woff2) format('woff2');unicode-range:U+0000-024F,U+2000-206F}
+@font-face{font-family:'Zen Kaku Gothic New';font-weight:700;font-display:swap;src:url(fonts/zen-kaku-gothic-new-japanese-700-normal.woff2) format('woff2');unicode-range:U+2E80-9FFF,U+F900-FAFF,U+FF00-FFEF}
+@font-face{font-family:'Zen Kaku Gothic New';font-weight:700;font-display:swap;src:url(fonts/zen-kaku-gothic-new-latin-700-normal.woff2) format('woff2');unicode-range:U+0000-024F,U+2000-206F}
+
+.card{position:relative;display:block;width:var(--card-w,300px);aspect-ratio:832/1568;container-type:inline-size;border-radius:6.73%/3.57%;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.card img,.card canvas{position:absolute;pointer-events:none}
+/* 絵がまだない札と、絵を読みこんでいるあいだは、世界の色を出しておく */
+.card-art,.card-noart{position:absolute;left:3.365%;top:1.786%;width:93.27%;height:72.33%;background:linear-gradient(170deg,var(--c1),var(--c2))}
+.card-noart{display:grid;place-items:center;font:500 6cqw/1.4 'Zen Kaku Gothic New','Yu Gothic UI','Hiragino Sans',sans-serif;color:#ffffffb0}
+.card[data-world=CHO]{--c1:#7d8f52;--c2:#24381f}.card[data-world=SHU]{--c1:#8a5a44;--c2:#2b2522}.card[data-world=AKU]{--c1:#6c2b45;--c2:#170e1e}.card[data-world=SEI]{--c1:#b7c6d4;--c2:#5d6f86}.card[data-world=DEN]{--c1:#2f7690;--c2:#141a3d}
+.card-frame,.card-holo{left:0;top:0;width:100%;height:100%}
+.card-holo{border-radius:6.73%/3.57%}
+.card-name{position:absolute;left:50%;top:77.17%;transform:translate(-50%,-50%);font:800 6.73cqw/1 'Kaisei Tokumin','Yu Mincho','Hiragino Mincho ProN',serif;white-space:nowrap;text-shadow:0 .04em .06em #000c}
+.card-name>span{display:inline-block}
+.card-num{position:absolute;top:90.43%;transform:translate(-50%,-50%);font:800 18.03cqw/1 'Saira Condensed','Arial Narrow',sans-serif;text-shadow:0 .04em .06em #000c}
+.card-num[data-n=atk]{left:18.87%}.card-num[data-n=hp]{left:50%}.card-num[data-n=move]{left:79.57%}
+.card-num[data-diff=up]{color:#a6f0b4}.card-num[data-diff=down]{color:#ffb3a8}
+/* ナンバーと種類の置き場所は案 */
+.card-letter,.card-type{position:absolute;top:2.9%;width:15.5cqw;height:15.5cqw;display:grid;place-items:center;border-radius:3cqw;background:#0e1016e0;box-shadow:inset 0 0 0 max(1px,.45cqw) #ffffff8c}
+.card-letter{left:5.4%;font:800 13cqw/1 'Saira Condensed','Arial Narrow',sans-serif}
+.card-type{right:5.4%}
+.card-type svg{width:66%;height:66%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
