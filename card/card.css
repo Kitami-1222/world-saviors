@@ -12,7 +12,7 @@
 /* 絵がまだない札と、絵を読みこんでいるあいだは、世界の色を出しておく */
 .card-art,.card-noart{position:absolute;left:3.365%;top:1.786%;width:93.27%;height:72.33%;background:linear-gradient(170deg,var(--c1),var(--c2))}
 .card-noart{display:grid;place-items:center;font:500 6cqw/1.4 'Zen Kaku Gothic New','Yu Gothic UI','Hiragino Sans',sans-serif;color:#ffffffb0}
-.card[data-world=CHO]{--c1:#7d8f52;--c2:#24381f}.card[data-world=SHU]{--c1:#8a5a44;--c2:#2b2522}.card[data-world=AKU]{--c1:#6c2b45;--c2:#170e1e}.card[data-world=SEI]{--c1:#b7c6d4;--c2:#5d6f86}.card[data-world=DEN]{--c1:#2f7690;--c2:#141a3d}
+.card[data-world=CHO]{--c1:#7d8f52;--c2:#24381f}.card[data-world=SHU]{--c1:#8a5a44;--c2:#2b2522}.card[data-world=AKU]{--c1:#6c2b45;--c2:#170e1e}.card[data-world=SEI]{--c1:#b7c6d4;--c2:#5d6f86}.card[data-world=DEN]{--c1:#2f7690;--c2:#141a3d}.card[data-world=UCH]{--c1:#7c88a6;--c2:#1b2440}.card[data-world=BIJ]{--c1:#d98fa8;--c2:#5f7f45}.card[data-world=YAJ]{--c1:#3f6b3c;--c2:#4a1f14}
 .card-frame,.card-holo{left:0;top:0;width:100%;height:100%}
 .card-holo{border-radius:6.73%/3.57%}
 .card-name{position:absolute;left:50%;top:77.17%;transform:translate(-50%,-50%);font:800 6.73cqw/1 'Kaisei Tokumin','Yu Mincho','Hiragino Mincho ProN',serif;white-space:nowrap;text-shadow:0 .04em .06em #000c}
@@ -24,4 +24,7 @@
 .card-letter,.card-type{position:absolute;top:2.9%;width:15.5cqw;height:15.5cqw;display:grid;place-items:center;border-radius:3cqw;background:#0e1016e0;box-shadow:inset 0 0 0 max(1px,.45cqw) #ffffff8c}
 .card-letter{left:5.4%;font:800 13cqw/1 'Saira Condensed','Arial Narrow',sans-serif}
 .card-type{right:5.4%}
+/* 花の印（美女の星の戦闘用だけ）。絵の下の端に重ねる。絵は src/client/flowers.ts */
+.card-flower{position:absolute;left:50%;top:67.6%;transform:translate(-50%,-50%);width:25cqw;height:25cqw;display:grid;place-items:center;border-radius:50%;background:#0e1016e8;box-shadow:0 0 0 max(1px,.5cqw) #ffffffa6,0 .1em .5em #000a}
+.card-flower .bloom{width:88%;height:88%}
 .card-type svg{width:66%;height:66%;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
