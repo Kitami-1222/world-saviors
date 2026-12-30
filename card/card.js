@@ -4,7 +4,7 @@
 // card は data/cards.json の1件。攻撃、HP、移動が変わっているときは now: {atk,hp,move} を渡すと、増減の色が付く。
 // 絵、枠、文字は別々のまま重ねる。1枚の画像に焼き込まない（ナンバーは対戦ごとに、攻撃とHPは効果で変わるため）。
 // size: 's' は、手札のように並べるとき用の軽い枠。大きく出すときは 'l'（省くと 'l'）。絵も public/art/s と l を使い分ける。
-// live: true にすると、レア度5の光が動く（大きく出す1枚だけにする。並べるときは false で、止まった光を重ねる）。
+// live: true にすると、レア度5と6の光が動く（大きく出す1枚だけにする。並べるときは false で、止まった光を重ねる）。
 (function (root) {
   const TYPE = { battle: '戦闘用', special: '特殊効果', enchant: 'エンチャント', trump: '切り札' };
   const ICON = {
@@ -21,9 +21,9 @@
     const none = () => el('div', 'card-noart', { textContent: '絵の準備中' });
     if (o.art) { const a = el('img', 'card-art', { src: o.art, alt: '', draggable: false, decoding: 'async' }); a.onerror = () => a.replaceWith(none()); e.append(a); } else e.append(none());
     e.append(el('img', 'card-frame', { src: `${dir}r${card.rarity}_${battle ? 'battle' : 'other'}.webp`, alt: '', draggable: false }));
-    if (card.rarity === 5) {
-      if (o.live && root.drawHolo) { const c = el('canvas', 'card-holo', { width: 624, height: 1176 }); e.append(c); tilt(e, 0, 0); }
-      else e.append(el('img', 'card-holo', { src: `${dir}holo.webp`, alt: '', draggable: false }));
+    if (card.rarity >= 5) { // 5は虹（holo.js）、6はダイヤモンド（holo6.js）
+      if (o.live && glow(e)) { const c = el('canvas', 'card-holo', { width: 624, height: 1176 }); e.append(c); tilt(e, 0, 0); }
+      else e.append(el('img', 'card-holo', { src: `${dir}holo${card.rarity > 5 ? 6 : ''}.webp`, alt: '', draggable: false }));
     }
     const nm = el('div', 'card-name'); nm.append(el('span', '', { textContent: card.name.replace(/　/g, ' ') })); e.append(nm);
     for (const k of battle ? ['atk', 'hp', 'move'] : ['move']) {
@@ -37,6 +37,7 @@
   }
   // 長い名前は、欄からはみ出さないように横だけ縮める。画面に出したあとと、書体を読み終えたあとに呼ぶ
   function fit(e) { const s = e.querySelector('.card-name>span'); s.style.transform = ''; const m = e.clientWidth * 690 / 832; if (s.offsetWidth > m) s.style.transform = `scaleX(${m / s.offsetWidth})`; }
-  function tilt(e, x, y) { const c = e.querySelector('canvas.card-holo'); if (c) root.drawHolo(c.getContext('2d'), c.width, c.height, x, y, 1.05); }
+  const glow = (e) => (e.dataset.rarity > 5 ? root.drawHolo6 : root.drawHolo);
+  function tilt(e, x, y) { const c = e.querySelector('canvas.card-holo'); if (c) glow(e)(c.getContext('2d'), c.width, c.height, x, y, 1.05); }
   root.CardView = { create, fit, tilt, TYPE };
 })(window);
